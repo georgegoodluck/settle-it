@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  /* Two sides, told apart by lightness as well as hue. Ink reads on both, so text can sit anywhere. */
+  --side-a: #ff8a3d;
+  --side-b: #a3b4ff;
+  --ink: #17143a;
+  --paper: #ffffff;
+  --page: #f1f1f8;
+  --soft: #5b587a;
+  --line: #d5d5e6;
+  --bad: #b0123b;
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+}
+
+/* Where the line between the sides stands. Registered, so the browser can animate it. */
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-a: var(--side-a);
+  --color-b: var(--side-b);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-page: var(--page);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-bad: var(--bad);
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Anybody Variable", "Instrument Sans Variable", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+/* The display face has a width axis. --wide runs from 50% (squashed) to 150% (stretched). */
+@utility loud {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: var(--wide, 100%);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 font-semibold text-paper transition-transform hover:scale-[1.03] active:scale-95 disabled:opacity-50;
+}
+
+@utility btn-quiet {
+  @apply bg-transparent text-ink ring-2 ring-ink ring-inset;
+}
+
+@utility link {
+  @apply font-semibold underline decoration-2 underline-offset-4 hover:no-underline;
+}
+
+/* Two fields of colour with a leaning line between them. */
+@utility split {
+  --lean: 5vw;
+  position: relative;
+  isolation: isolate;
+  background: var(--side-b);
+  transition: --split 0.9s var(--spring);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--side-a);
+    /* The lean flattens near the edges, so 100% really is 100%. */
+    --tilt: min(var(--lean), var(--split) * 0.5, (100% - var(--split)) * 0.5);
+    clip-path: polygon(
+      0 0,
+      calc(var(--split) + var(--tilt)) 0,
+      calc(var(--split) - var(--tilt)) 100%,
+      0 100%
+    );
+  }
+  &[data-dragging] {
+    transition: none;
+  }
+}
+
+@utility swipe-card {
+  @apply absolute inset-0 flex select-none flex-col justify-between rounded-[2rem] bg-paper p-6 sm:p-9;
+  --dx: 0px;
+  touch-action: pan-y;
+  cursor: grab;
+  transform: translateX(var(--dx)) rotate(calc(var(--dx) / 28px * 1deg));
+  transform-origin: 50% 120%;
+  transition: transform 0.7s var(--spring);
+  &[data-dragging] {
+    cursor: grabbing;
+    transition: none;
+  }
+  /* The next card, waiting under this one. */
+  &[data-place="next"] {
+    transform: translateY(14px) scale(0.95) rotate(-2deg);
+    pointer-events: none;
+  }
+  /* Out of the way while the score shows. */
+  &[data-place="below"] {
+    transform: translateY(120vh);
+    transition-duration: 0s;
+    visibility: hidden;
+  }
+  &[data-exit] {
+    pointer-events: none;
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.9, 0.6);
+  }
+  &[data-exit="a"] {
+    transform: translateX(-120vw) rotate(-24deg);
+  }
+  &[data-exit="b"] {
+    transform: translateX(120vw) rotate(24deg);
+  }
+  &[data-exit="skip"] {
+    transform: translateY(-120vh) rotate(3deg);
+  }
+}
+
+/* Numbers and names that swell with their side. */
+@utility swell {
+  transition:
+    font-stretch 0.9s var(--spring),
+    scale 0.3s;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+  }
+}
+@utility land {
+  animation: land 0.6s var(--spring) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

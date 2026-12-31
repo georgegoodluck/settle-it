@@ -20,7 +20,8 @@
   "linter": {
     "rules": {
       "complexity": {
-        "useMathMinMax": "off"
+        "useMathMinMax": "off",
+        "noImportantStyles": "off"
       }
     }
   },
