@@ -29,7 +29,7 @@ export function Scores({ sideA, sideB, tally, yours }: Props) {
     </div>
   );
   return (
-    <dl className="flex w-full items-end justify-between gap-2 *:flex *:flex-col">
+    <dl className="flex w-full items-start justify-between gap-2 *:flex *:flex-col">
       {column("a", sideA, a)}
       {column("b", sideB, b)}
     </dl>

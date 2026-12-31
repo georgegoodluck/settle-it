@@ -96,7 +96,7 @@ export function Case(props: Props) {
         <div className={frame}>
           <h1 className="sr-only">{card.question}</h1>
           <div className="relative my-4 flex flex-1">
-            <div className="absolute inset-0 m-auto h-full max-h-[34rem] min-h-72 w-full max-w-md">
+            <div className="absolute inset-0 m-auto h-full max-h-[29rem] min-h-72 w-full max-w-md">
               <SwipeCard card={card} exit={exit} onLean={lean} onChoose={choose} />
             </div>
           </div>

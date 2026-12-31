@@ -150,6 +150,9 @@ export function Deck({ initial }: { initial: Card[] }) {
                 {voted.card.question}
               </p>
               <Scores {...voted.card} tally={voted.tally} yours={voted.side} />
+              <p role="status" className="min-h-8 text-center text-xl font-semibold sm:text-2xl">
+                {tally && remark(voted.side, tally)}
+              </p>
             </div>
           )}
           {!showing && !top && !loading && (
@@ -163,7 +166,7 @@ export function Deck({ initial }: { initial: Card[] }) {
               </Link>
             </div>
           )}
-          <div className="pointer-events-none absolute inset-0 m-auto h-full max-h-[34rem] min-h-72 w-full max-w-md *:pointer-events-auto">
+          <div className="pointer-events-none absolute inset-0 m-auto h-full max-h-[29rem] min-h-72 w-full max-w-md *:pointer-events-auto">
             {/* One keyed list, so a card keeps its place on screen as it goes from top to leaving. */}
             {[
               ...cards
@@ -202,9 +205,7 @@ export function Deck({ initial }: { initial: Card[] }) {
           )}
         </div>
         <div className="flex min-h-11 items-center justify-between gap-4 text-sm font-semibold">
-          <p role="status">
-            {notice || (showing && voted && tally ? remark(voted.side, tally) : "")}
-          </p>
+          <p role="status">{notice}</p>
           {!showing && top && (
             <span className="flex shrink-0 gap-4">
               {voted && (

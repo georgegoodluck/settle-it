@@ -80,10 +80,10 @@ export function SwipeCard({ card, place = "top", exit = null, onLean, onChoose }
   const style = { "--wide": length > 70 ? "78%" : length > 40 ? "92%" : "108%" } as CSSProperties;
   const size =
     length > 70
-      ? "text-[clamp(1.6rem,7.4vw,2.7rem)]"
+      ? "text-[clamp(1.75rem,8.6vw,2.9rem)]"
       : length > 40
-        ? "text-[clamp(1.9rem,8.4vw,3.1rem)]"
-        : "text-[clamp(2.2rem,9.6vw,3.6rem)]";
+        ? "text-[clamp(2rem,10vw,3.5rem)]"
+        : "text-[clamp(2.3rem,11.4vw,4.1rem)]";
 
   return (
     <article
@@ -96,12 +96,11 @@ export function SwipeCard({ card, place = "top", exit = null, onLean, onChoose }
       onPointerUp={up}
       onPointerCancel={cancel}
     >
-      <h2 className={`loud hyphens-auto break-words ${size}`} style={style}>
+      <h2 className={`loud break-words ${size}`} style={style}>
         {card.question}
       </h2>
-      <p className="flex justify-between gap-4 font-semibold text-soft" aria-hidden="true">
-        <span>← {card.sideA}</span>
-        <span className="text-right">{card.sideB} →</span>
+      <p className="font-semibold text-soft" aria-hidden="true">
+        ← Swipe to your side →
       </p>
     </article>
   );
