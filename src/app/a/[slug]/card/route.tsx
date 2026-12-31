@@ -14,7 +14,7 @@ let fonts: Promise<[Buffer, Buffer]> | undefined;
 
 const SHAPES = {
   wide: { width: 1200, height: 630, pad: 56, question: 76, score: 170, text: 30 },
-  tall: { width: 1080, height: 1350, pad: 72, question: 104, score: 250, text: 42 },
+  tall: { width: 1080, height: 1350, pad: 72, question: 104, score: 190, text: 42 },
 };
 type Shape = (typeof SHAPES)[keyof typeof SHAPES];
 
@@ -27,14 +27,14 @@ function Picture({ debate, shape }: { debate: Debate; shape: Shape }) {
   const split = (width * (closed ? a : 50)) / 100;
   const tilt = Math.min(width * 0.06, split / 2, (width - split) / 2);
   const winner = ruling.winner && (ruling.winner === "a" ? debate.sideA : debate.sideB);
-  const question = debate.question.length > 60 ? shape.question * 0.72 : shape.question;
+  const length = debate.question.length;
+  const question = shape.question * (length > 85 ? 0.62 : length > 50 ? 0.78 : 1);
   const side = (label: string, share: number, right: boolean) => (
     <div
       style={{
         display: "flex",
         flexDirection: "column",
         alignItems: right ? "flex-end" : "flex-start",
-        maxWidth: "48%",
       }}
     >
       {closed && (
@@ -43,7 +43,13 @@ function Picture({ debate, shape }: { debate: Debate; shape: Shape }) {
         </span>
       )}
       <span
-        style={{ fontFamily: "Anybody", fontWeight: 800, fontSize: closed ? text * 1.2 : text * 2 }}
+        style={{
+          maxWidth: width / 2 - pad - 8,
+          textAlign: right ? "right" : "left",
+          fontFamily: "Anybody",
+          fontWeight: 900,
+          fontSize: closed ? text * 1.2 : text * 2,
+        }}
       >
         {label}
       </span>
@@ -75,7 +81,7 @@ function Picture({ debate, shape }: { debate: Debate; shape: Shape }) {
       >
         <path d={`M0 0H${split + tilt}L${split - tilt} ${height}H0Z`} fill={A} />
       </svg>
-      <div style={{ display: "flex", fontFamily: "Anybody", fontWeight: 800, fontSize: question }}>
+      <div style={{ display: "flex", fontFamily: "Anybody", fontWeight: 900, fontSize: question }}>
         {debate.question}
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
