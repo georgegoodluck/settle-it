@@ -5,6 +5,8 @@
 **Post a petty argument. Strangers swipe. You get a ruling.** The whole screen is the score: two
 colours, and a line that moves as votes come in.
 
+**[Try it live](https://letssettleit.vercel.app)**. No sign-up.
+
 Built with Next.js 16, React 19, TypeScript, Postgres, Drizzle and Tailwind CSS 4. The swiping,
 springs and live scores are written by hand, with no animation or gesture library.
 
