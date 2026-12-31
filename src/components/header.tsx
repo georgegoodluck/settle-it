@@ -11,13 +11,13 @@ export function Header() {
       <Link href="/" className="loud text-xl whitespace-nowrap sm:text-2xl">
         Settle It
       </Link>
-      <nav className="flex items-center gap-1 text-sm font-semibold sm:gap-3 sm:text-base">
+      <nav className="flex items-center gap-0.5 text-sm font-semibold sm:gap-3 sm:text-base">
         {LINKS.map(({ href, label }) => (
           <Link key={href} href={href} className="rounded-full px-2 py-3 hover:underline">
             {label}
           </Link>
         ))}
-        <Link href="/new" className="btn min-h-10 px-4">
+        <Link href="/new" className="btn min-h-10 px-4 whitespace-nowrap">
           Start one
         </Link>
       </nav>

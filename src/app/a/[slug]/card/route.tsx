@@ -44,7 +44,7 @@ function Picture({ debate, shape }: { debate: Debate; shape: Shape }) {
       )}
       <span
         style={{
-          maxWidth: width / 2 - pad - 8,
+          maxWidth: (width - 2 * pad) * (closed ? 0.4 : 0.48),
           textAlign: right ? "right" : "left",
           fontFamily: "Anybody",
           fontWeight: 900,

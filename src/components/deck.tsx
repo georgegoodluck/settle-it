@@ -193,7 +193,7 @@ export function Deck({ initial }: { initial: Card[] }) {
               <button type="button" onClick={undo} disabled={!tally} className="btn btn-quiet px-5">
                 Undo
               </button>
-              <Link href={`/a/${voted.card.slug}`} className="link text-center">
+              <Link href={`/a/${voted.card.slug}`} className="link text-center whitespace-nowrap text-sm sm:text-base">
                 Share this one
               </Link>
               <button type="button" onClick={() => setShowing(false)} className="btn">
