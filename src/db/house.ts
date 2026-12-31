@@ -26,7 +26,12 @@ const HOUSE: [slug: string, question: string, sideA: string, sideB: string][] = 
   ["window", "Who controls the window blind on a plane?", "Window seat", "It’s a vote"],
   ["dishes", "Whoever cooks doesn’t wash up. Is that the law?", "The law", "Do both"],
   ["biscuit", "Is it still a biscuit if it’s soft?", "Still a biscuit", "It’s cake"],
-  ["wave", "Someone waved, and it wasn’t at you. You already waved back.", "Own it", "Fake a stretch"],
+  [
+    "wave",
+    "Someone waved, and it wasn’t at you. You already waved back.",
+    "Own it",
+    "Fake a stretch",
+  ],
 ];
 
 export async function addHouseArguments(db: Db) {
