@@ -143,7 +143,7 @@ export function Deck({ initial }: { initial: Card[] }) {
       <Header />
       <h1 className="sr-only">Swipe to settle petty arguments</h1>
       <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8">
-        <div className="relative my-4 flex flex-1 items-center justify-center">
+        <div className="relative my-4 flex min-h-72 flex-1 items-center justify-center">
           {showing && voted && (
             <div key={voted.card.id} className="land flex w-full flex-col gap-6 sm:gap-10">
               <p className="mx-auto max-w-xl text-center text-lg font-semibold text-balance sm:text-xl">

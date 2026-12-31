@@ -130,6 +130,8 @@
 @utility swipe-card {
   @apply absolute inset-0 flex select-none flex-col justify-between rounded-[2rem] bg-paper p-6 sm:p-9;
   --dx: 0px;
+  container-type: size;
+  overflow: hidden;
   touch-action: pan-y;
   cursor: grab;
   transform: translateX(var(--dx)) rotate(calc(var(--dx) / 28px * 1deg));

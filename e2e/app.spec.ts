@@ -178,3 +178,28 @@ test("share pictures are drawn in both shapes", async ({ request }) => {
     expect(response.headers()["content-type"]).toBe("image/png");
   }
 });
+
+test("every question fits its card, even in a short window", async ({ browser }) => {
+  const page = await visitor(browser);
+  const link = await startArgument(
+    page,
+    "You split a taxi with two friends and one of them gets out first. Should they still be paying a full equal third of it?",
+  );
+  const other = await visitor(browser);
+  for (const [width, height] of [
+    [1225, 580],
+    [320, 568],
+    [844, 390],
+    [390, 844],
+  ] as const) {
+    await other.setViewportSize({ width, height });
+    for (const path of ["/", link, "/a/spoiler", "/a/laundry", "/a/early", "/a/jollof"]) {
+      await other.goto(path);
+      const spill = await card(other).evaluate((el) => {
+        const [question, hint] = el.children;
+        return question!.getBoundingClientRect().bottom - hint!.getBoundingClientRect().top;
+      });
+      expect(spill, `${path} at ${width}x${height}`).toBeLessThanOrEqual(0);
+    }
+  }
+});

@@ -75,15 +75,15 @@ export function SwipeCard({ card, place = "top", exit = null, onLean, onChoose }
     follow(e.currentTarget, null);
   };
 
-  // Long questions get narrower letters before they get smaller ones.
+  // Long questions get narrower letters before they get smaller ones. A short window shrinks them too.
   const length = card.question.length;
   const style = { "--wide": length > 70 ? "78%" : length > 40 ? "92%" : "108%" } as CSSProperties;
   const size =
     length > 70
-      ? "text-[clamp(1.75rem,8.6vw,2.9rem)]"
+      ? "text-[min(clamp(1.75rem,8.6vw,2.9rem),11.5cqh)]"
       : length > 40
-        ? "text-[clamp(2rem,10vw,3.5rem)]"
-        : "text-[clamp(2.3rem,11.4vw,4.1rem)]";
+        ? "text-[min(clamp(2rem,10vw,3.5rem),15cqh)]"
+        : "text-[min(clamp(2.3rem,11.4vw,4.1rem),17cqh)]";
 
   return (
     <article
