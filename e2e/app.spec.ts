@@ -183,7 +183,7 @@ test("every question fits its card, even in a short window", async ({ browser })
   const page = await visitor(browser);
   const link = await startArgument(
     page,
-    "You split a taxi with two friends and one of them gets out first. Should they still be paying a full equal third of it?",
+    `Friend ${randomUUID().slice(0, 6)} splits a taxi with two others and gets out first. Should they still be paying a full third of it?`,
   );
   const other = await visitor(browser);
   for (const [width, height] of [
@@ -202,4 +202,18 @@ test("every question fits its card, even in a short window", async ({ browser })
       expect(spill, `${path} at ${width}x${height}`).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test("shared links carry a preview of their own", async ({ request }) => {
+  const picture = async (path: string) => {
+    const html = await (await request.get(path)).text();
+    expect(html).toMatch(/property="og:title"/);
+    expect(html).toMatch(/property="og:description"/);
+    return html.match(/property="og:image" content="([^"]+)"/)![1]!.replaceAll("&amp;", "&");
+  };
+  const home = await picture("/");
+  expect(home).toContain("opengraph-image");
+  expect(await picture("/a/cereal")).toContain("/a/cereal/card");
+  const response = await request.get(new URL(home).pathname);
+  expect(response.headers()["content-type"]).toBe("image/png");
 });
