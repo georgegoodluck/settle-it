@@ -1,6 +1,7 @@
 import "@fontsource-variable/anybody/standard.css";
 import "@fontsource-variable/instrument-sans/index.css";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { appUrl } from "@/lib/url";
 
@@ -17,7 +18,11 @@ export const viewport: Viewport = { themeColor: "#ff8a3d", viewportFit: "cover" 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Counts visits without cookies. The script only exists on Vercel. */}
+        {process.env.VERCEL && <Analytics />}
+      </body>
     </html>
   );
 }

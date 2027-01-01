@@ -91,6 +91,7 @@ little-voted arguments, but gives every open one a chance.
 - Reports from three separate networks hide an argument until a moderator decides at `/moderate`
 - Posting, voting and reporting are limited per network
 - Network addresses are never stored, only a scrambled form whose key changes daily
+- Visits are counted with Vercel Web Analytics, which sets no cookies
 - Search engines are asked to skip what strangers write
 
 ## Limits
