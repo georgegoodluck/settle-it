@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: { default: "Settle It: swipe to settle petty arguments", template: "%s · Settle It" },
   description: "Post a petty argument. Strangers swipe. You get a ruling.",
   openGraph: { siteName: "Settle It", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#ff8a3d", viewportFit: "cover" };
